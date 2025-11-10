@@ -1,0 +1,81 @@
+[gd_scene load_steps=13 format=3 uid="uid://cq3cnibjfyh83"]
+
+[ext_resource type="Script" uid="uid://b215edann46su" path="res://player.gd" id="1_xrbya"]
+[ext_resource type="AudioStream" uid="uid://daqx3wpi6l7u2" path="res://Tiles/cartoon-metallic-stomp.mp3" id="2_ommbi"]
+[ext_resource type="Texture2D" uid="uid://b2sdyhno4u4py" path="res://Tiles/tile_0024.png" id="3_sf0on"]
+[ext_resource type="Texture2D" uid="uid://b51ondrq3djjq" path="res://Tiles/tile_0051.png" id="4_xe7g3"]
+[ext_resource type="Texture2D" uid="uid://dxhpgdvjhqrg7" path="res://Tiles/tile_0025.png" id="5_iuule"]
+[ext_resource type="Texture2D" uid="uid://c7ukek5k5o86n" path="res://Tiles/tile_0052.png" id="6_eq8du"]
+[ext_resource type="Texture2D" uid="uid://b2taltqo4l4aw" path="res://Tiles/tile_0026.png" id="7_cxgpi"]
+[ext_resource type="Texture2D" uid="uid://cl8r7hft2hgdw" path="res://Tiles/tile_0053.png" id="8_ynwup"]
+[ext_resource type="Texture2D" uid="uid://ivm4a51s1h8" path="res://Tiles/tile_0023.png" id="9_rjysx"]
+[ext_resource type="Texture2D" uid="uid://yfx3lkhwklyf" path="res://Tiles/tile_0050.png" id="10_75vob"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ek21e"]
+size = Vector2(8, 14)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1g4wj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_sf0on")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xe7g3")
+}],
+"loop": true,
+"name": &"baixo",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_iuule")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_eq8du")
+}],
+"loop": true,
+"name": &"cima",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_cxgpi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ynwup")
+}],
+"loop": true,
+"name": &"direita",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_rjysx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_75vob")
+}],
+"loop": true,
+"name": &"esquerda",
+"speed": 9.0
+}]
+
+[node name="Player" type="Area2D"]
+position = Vector2(71, 109)
+scale = Vector2(4, 4)
+script = ExtResource("1_xrbya")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+scale = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_ek21e")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+scale = Vector2(4, 4)
+stream = ExtResource("2_ommbi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_1g4wj")
+animation = &"direita"
