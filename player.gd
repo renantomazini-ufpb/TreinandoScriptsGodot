@@ -2,7 +2,7 @@ extends Area2D
 
 @export var speed = 100
 var screen_size
-signal pontua
+signal pontua2
 
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
@@ -11,16 +11,16 @@ func _ready() -> void:
 
 func _process(delta):
 	var velocity = Vector2()
-	if Input.is_action_pressed("ui_down"):
+	if Input.is_action_pressed("desce"):
 		velocity.y += 1	
 		$AnimatedSprite2D.animation = "baixo"
-	if Input.is_action_pressed("ui_up"):
+	if Input.is_action_pressed("sobe"):
 		velocity.y -= 1	
 		$AnimatedSprite2D.animation = "cima"
-	if Input.is_action_pressed("ui_left"):
+	if Input.is_action_pressed("esquerda"):
 		velocity.x -= 1	
 		$AnimatedSprite2D.animation = "esquerda"
-	if Input.is_action_pressed("ui_right"):
+	if Input.is_action_pressed("direita"):
 		velocity.x += 1	
 		$AnimatedSprite2D.animation = "direita"
 	if velocity.length() > 0:
@@ -35,3 +35,13 @@ func _process(delta):
 	
 
 	
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.name == "ganha":
+		emit_signal("pontua")
+	else:
+		$AudioStreamPlayer2D.play()
+	position.x = 420
+	position.y = 420
+		

@@ -1,18 +1,22 @@
-[gd_scene load_steps=13 format=3 uid="uid://ciepl78k42rqj"]
+[gd_scene load_steps=17 format=3 uid="uid://ciepl78k42rqj"]
 
-[ext_resource type="Script" uid="uid://b215edann46su" path="res://player.gd" id="1_n7ghd"]
+[ext_resource type="Script" uid="uid://b2i1bay5u8b33" path="res://player2.gd" id="1_bwjto"]
 [ext_resource type="AudioStream" uid="uid://daqx3wpi6l7u2" path="res://Tiles/cartoon-metallic-stomp.mp3" id="2_nvl01"]
 [ext_resource type="Texture2D" uid="uid://b2sdyhno4u4py" path="res://Tiles/tile_0024.png" id="3_ivps1"]
 [ext_resource type="Texture2D" uid="uid://b51ondrq3djjq" path="res://Tiles/tile_0051.png" id="4_urp6f"]
+[ext_resource type="Texture2D" uid="uid://bxde6dv2j5xw1" path="res://Tiles/tile_0078.png" id="5_606se"]
 [ext_resource type="Texture2D" uid="uid://dxhpgdvjhqrg7" path="res://Tiles/tile_0025.png" id="5_bwjto"]
 [ext_resource type="Texture2D" uid="uid://c7ukek5k5o86n" path="res://Tiles/tile_0052.png" id="6_606se"]
 [ext_resource type="Texture2D" uid="uid://b2taltqo4l4aw" path="res://Tiles/tile_0026.png" id="7_u1c27"]
 [ext_resource type="Texture2D" uid="uid://cl8r7hft2hgdw" path="res://Tiles/tile_0053.png" id="8_op7ga"]
+[ext_resource type="Texture2D" uid="uid://c2qk6gddqolf0" path="res://Tiles/tile_0079.png" id="8_u1c27"]
 [ext_resource type="Texture2D" uid="uid://ivm4a51s1h8" path="res://Tiles/tile_0023.png" id="9_q13i1"]
 [ext_resource type="Texture2D" uid="uid://yfx3lkhwklyf" path="res://Tiles/tile_0050.png" id="10_pylmc"]
+[ext_resource type="Texture2D" uid="uid://keuvoemr17c7" path="res://Tiles/tile_0080.png" id="11_op7ga"]
+[ext_resource type="Texture2D" uid="uid://d2eo5relp023b" path="res://Tiles/tile_0077.png" id="14_q13i1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ek21e"]
-size = Vector2(8, 14)
+size = Vector2(1.9375, 3.0625)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1g4wj"]
 animations = [{
@@ -22,6 +26,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_urp6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_606se")
 }],
 "loop": true,
 "name": &"baixo",
@@ -33,6 +40,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("6_606se")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_u1c27")
 }],
 "loop": true,
 "name": &"cima",
@@ -44,6 +54,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("8_op7ga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_op7ga")
 }],
 "loop": true,
 "name": &"direita",
@@ -55,6 +68,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("10_pylmc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_q13i1")
 }],
 "loop": true,
 "name": &"esquerda",
@@ -64,10 +80,10 @@ animations = [{
 [node name="Player" type="Area2D"]
 position = Vector2(71, 109)
 scale = Vector2(4, 4)
-script = ExtResource("1_n7ghd")
+script = ExtResource("1_bwjto")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 1)
+position = Vector2(-0.125, 1.875)
 scale = Vector2(4, 4)
 shape = SubResource("RectangleShape2D_ek21e")
 
@@ -76,6 +92,7 @@ scale = Vector2(4, 4)
 stream = ExtResource("2_nvl01")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_1g4wj")
-animation = &"direita"
+animation = &"esquerda"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
