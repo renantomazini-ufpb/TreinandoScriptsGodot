@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://iwnc8xx4ersh"]
+
+[ext_resource type="Texture2D" uid="uid://cq2iqyl8wlrgv" path="res://Tiles/tile_0068.png" id="1_ddqgv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hg6s0"]
+size = Vector2(311, 16)
+
+[node name="ganha" type="RigidBody2D"]
+gravity_scale = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(19.375, 1)
+texture = ExtResource("1_ddqgv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_hg6s0")

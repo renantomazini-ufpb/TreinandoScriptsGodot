@@ -40,8 +40,9 @@ func _process(delta):
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "ganha":
 		emit_signal("pontua")
+		print("ganhou")
 	else:
 		$AudioStreamPlayer2D.play()
-	position.x = 420
-	position.y = 420
+	position.x = 57w
+	position.y = 692
 		

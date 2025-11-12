@@ -42,6 +42,6 @@ func _on_body_entered(body: Node2D) -> void:
 		emit_signal("pontua")
 	else:
 		$AudioStreamPlayer2D.play()
-	position.x = 420
-	position.y = 420
+	position.x = 603
+	position.y = 690
 		

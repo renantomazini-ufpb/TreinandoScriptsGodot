@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://jlmpmj1cfi07"]
+
+[ext_resource type="Texture2D" uid="uid://dm7p8nnlhq8p5" path="res://Tiles/tile_0441.png" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://cp22dwx6kqi8k" path="res://main.gd" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://iwnc8xx4ersh" path="res://ganha.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://ciepl78k42rqj" path="res://player.tscn" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://b457a0n4s5ndx" path="res://player2.tscn" id="4_272bh"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(358, 365)
+scale = Vector2(44.625004, 45.000004)
+texture = ExtResource("1_1bvp3")
+
+[node name="ganha" parent="." instance=ExtResource("2_lquwl")]
+position = Vector2(362, 12)
+
+[node name="Player" parent="." instance=ExtResource("3_7mycd")]
+position = Vector2(57, 692)
+speed = null
+
+[node name="Player2" parent="." instance=ExtResource("4_272bh")]
+position = Vector2(603, 690)

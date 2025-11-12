@@ -1,6 +1,6 @@
 [gd_scene load_steps=17 format=3 uid="uid://ciepl78k42rqj"]
 
-[ext_resource type="Script" uid="uid://b2i1bay5u8b33" path="res://player2.gd" id="1_bwjto"]
+[ext_resource type="Script" uid="uid://b215edann46su" path="res://player.gd" id="1_bwjto"]
 [ext_resource type="AudioStream" uid="uid://daqx3wpi6l7u2" path="res://Tiles/cartoon-metallic-stomp.mp3" id="2_nvl01"]
 [ext_resource type="Texture2D" uid="uid://b2sdyhno4u4py" path="res://Tiles/tile_0024.png" id="3_ivps1"]
 [ext_resource type="Texture2D" uid="uid://b51ondrq3djjq" path="res://Tiles/tile_0051.png" id="4_urp6f"]
